@@ -376,7 +376,7 @@ export default function Home() {
       {/* Final CTA */}
       <section className="container  mx-auto pb-16">
         <div className="rounded-xl bg-green-600 p-8 text-center text-white">
-          <div className="text-lg font-semibold">Empowering Your Trades with CodeWel's Precision</div>
+          <div className="text-lg font-semibold">Empowering Your Trades with CodeWel&apos;s Precision</div>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-4">
             <a href="tel:+919326700927" className="rounded-md bg-white px-4 py-2 text-sm font-medium text-green-700">Call +91 93267 00927</a>
             <a href="/contact" className="rounded-md border border-white px-4 py-2 text-sm font-medium">Book a Consultation</a>

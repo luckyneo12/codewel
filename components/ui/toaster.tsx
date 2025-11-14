@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { type ToastProps, ToastProvider, ToastViewport } from "@/components/ui/toast"
+import { ToastProvider, ToastViewport } from "@/components/ui/toast"
 import { useToast } from "@/components/ui/use-toast"
 import { Toast } from "@/components/ui/toast"
 

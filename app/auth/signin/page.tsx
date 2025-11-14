@@ -92,7 +92,7 @@ export default async function SignInPage() {
             href="/auth/signup"
             className="hover:text-brand underline underline-offset-4"
           >
-            Don't have an account? Sign Up
+            Don&apos;t have an account? Sign Up
           </Link>
         </p>
       </div>

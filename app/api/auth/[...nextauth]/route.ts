@@ -3,7 +3,8 @@ import { PrismaAdapter } from "@next-auth/prisma-adapter";
 import { PrismaClient } from "@prisma/client";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
-import { NextResponse } from 'next/server';
+import type { JWT } from "next-auth/jwt";
+import type { Session } from "next-auth";
 
 const prisma = new PrismaClient();
 
@@ -47,16 +48,16 @@ export const authOptions: AuthOptions = {
   callbacks: {
     async jwt({ token, user }) {
       if (user) {
-        const u = user as any;
-        (token as any).id = u.id;
-        (token as any).role = u.role ?? 'USER';
+        const u = user as { id: string; role?: 'USER' | 'ADMIN' };
+        (token as JWT).id = u.id;
+        (token as JWT).role = u.role ?? 'USER';
       }
       return token;
     },
     async session({ session, token }) {
       if (session?.user) {
-        (session.user as any).id = (token as any).id;
-        (session.user as any).role = (token as any).role ?? 'USER';
+        (session as Session).user.id = (token as JWT).id;
+        (session as Session).user.role = (token as JWT).role ?? 'USER';
       }
       return session;
     },
