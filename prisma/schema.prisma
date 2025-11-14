@@ -47,6 +47,8 @@ model User {
   accounts      Account[]
   sessions      Session[]
   courses       CourseEnrollment[]
+  supportTickets SupportTicket[]
+  ticketMessages TicketMessage[]
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 }
